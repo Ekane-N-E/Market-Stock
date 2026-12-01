@@ -1,4 +1,4 @@
-function productController(service) {
+function  productController(service) {
   return {
     list(req, res) {
       res.json(service.list({ lowOnly: req.query.low === "true" }));
