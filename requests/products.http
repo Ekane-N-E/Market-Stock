@@ -1,0 +1,40 @@
+@base = http://localhost:3000/api
+@token = 45312502db6bfe7dedd1a1c2597a5535dc59f4292c6e55b4
+
+### Log in as owner
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "phone": "670000000", "password": "demo-owner" }
+
+### List products
+GET {{base}}/products
+Authorization: Bearer {{token}}
+
+### Create a product
+POST {{base}}/products
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "name": "Sugar (1 kg)", "unit": "kg", "buyPrice": 750, "sellPrice": 900, "quantity": 20, "minQuantity": 5 }
+
+### Update product (success)
+PATCH {{base}}/products/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "sellPrice": 950, "minQuantity": 10 }
+
+### Should fail with 400
+PATCH {{base}}/products/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "sellPrice": "abc" }
+
+### Should fail with 404
+PATCH {{base}}/products/9999
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "sellPrice": 950 }
