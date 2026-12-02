@@ -10,7 +10,7 @@ function requireWholeNumber(field, value) {
   }
 }
 function profit(product) {
-  return product.sellPrice * product.quantity;
+  return (product.sellPrice - product.buyPrice) * product.quantity;
 }
 
 function productService(repo) {
