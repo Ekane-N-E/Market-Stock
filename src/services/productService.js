@@ -9,10 +9,13 @@ function requireWholeNumber(field, value) {
     throw new ValidationError(`${field} must be a whole number, 0 or more`);
   }
 }
+function profit(product) {
+  return product.sellPrice * product.quantity;
+}
 
 function productService(repo) {
   function list({ lowOnly = false } = {}) {
-    const products = repo.findAll();
+    const products = repo.findAll().map((p) => ({ ...p, profit: profit(p) }));
     return lowOnly ? products.filter(isLow) : products;
   }
 
