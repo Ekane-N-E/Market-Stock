@@ -1,0 +1,63 @@
+@base = http://localhost:3000/api
+
+### 1. Log in as owner (send this first; the token is reused below)
+# @name loginOwner
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "phone": "670000000", "password": "demo-owner" }
+
+### 2. Log in as seller (not allowed to change products)
+# @name loginSeller
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "phone": "671000000", "password": "demo-seller" }
+
+### 3. Create a product to patch (it becomes id 1 on a fresh database)
+POST {{base}}/products
+Content-Type: application/json
+Authorization: Bearer {{loginOwner.response.body.$.token}}
+
+{ "name": "Sugar (1 kg)", "unit": "kg", "buyPrice": 750, "sellPrice": 900, "quantity": 20, "minQuantity": 5 }
+
+### 4. PATCH sellPrice only -> 200
+PATCH {{base}}/products/1
+Content-Type: application/json
+Authorization: Bearer {{loginOwner.response.body.$.token}}
+
+{ "sellPrice": 1000 }
+
+### 5. PATCH minQuantity only -> 200
+PATCH {{base}}/products/1
+Content-Type: application/json
+Authorization: Bearer {{loginOwner.response.body.$.token}}
+
+{ "minQuantity": 8 }
+
+### 6. Negative minQuantity -> 400
+PATCH {{base}}/products/1
+Content-Type: application/json
+Authorization: Bearer {{loginOwner.response.body.$.token}}
+
+{ "minQuantity": -1 }
+
+### 7. Empty body -> 400
+PATCH {{base}}/products/1
+Content-Type: application/json
+Authorization: Bearer {{loginOwner.response.body.$.token}}
+
+{}
+
+### 8. Seller tries to change a price -> 403
+PATCH {{base}}/products/1
+Content-Type: application/json
+Authorization: Bearer {{loginSeller.response.body.$.token}}
+
+{ "sellPrice": 1000 }
+
+### 9. No token -> 401
+PATCH {{base}}/products/1
+Content-Type: application/json
+
+{ "sellPrice": 1000 }
