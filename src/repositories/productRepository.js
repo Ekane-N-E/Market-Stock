@@ -34,7 +34,7 @@ function productRepository(db) {
   }
 
   function decreaseStock(id, quantity) {
-    db.prepare("UPDATE products SET quantity = quantity - ? WHERE id = ?").run(
+    db.prepare("UPDATE products SET quantity = quantity = ? WHERE id = ?").run(
       quantity,
       id,
     );
