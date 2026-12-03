@@ -1,6 +1,9 @@
 node_modules/
+<<<<<<< HEAD
 .env
 data/*.db
 data/*.db-*
 coverage/
 README.md
+=======
+>>>>>>> ekane/main
